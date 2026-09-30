@@ -404,7 +404,7 @@ textarea{resize:none;font-family:inherit;}
       </div>
     </div>
     <div class="bottom-bar">
-      <button class="btn-primary" id="btn4">Enviar chequeo</button>
+      <button class="btn-primary" id="btn4">Guardar en Sheets</button>
     </div>
   </div>
 
@@ -465,7 +465,7 @@ textarea{resize:none;font-family:inherit;}
       </div>
     </div>
     <div class="bottom-bar">
-      <button class="btn-primary" id="btn-moto2">Enviar chequeo</button>
+      <button class="btn-primary" id="btn-moto2">Guardar en Sheets</button>
     </div>
   </div>
 
@@ -616,7 +616,7 @@ textarea{resize:none;font-family:inherit;}
           <div class="form-field"><label class="form-label">Tipo *</label><select class="form-select" id="mj-ev-tipo"><option value="Preventivo">Preventivo</option><option value="Correctivo">Correctivo</option><option value="SOAT">SOAT</option><option value="Otro">Otro</option></select></div>
           <div class="form-field"><label class="form-label">Fecha *</label><input class="form-input" type="date" id="mj-ev-fecha"/></div>
         </div>
-        <div class="form-field"><label class="form-label">Horómetro (h) *</label><input class="form-input" type="number" id="mj-ev-horometro" placeholder="Ej: 5280" required/></div>
+        <div class="form-field"><label class="form-label">Horómetro (h)</label><input class="form-input" type="number" id="mj-ev-horometro" placeholder="Ej: 5280"/></div>
         <div class="form-field"><label class="form-label">Descripción — todo lo que se hizo *</label><textarea class="form-textarea" id="mj-ev-descripcion" rows="4" placeholder="Cambio de aceite motor, filtro de aceite, filtro de aire..."></textarea></div>
         <div class="form-grid">
           <div class="form-field"><label class="form-label">Proveedor</label><input class="form-input" id="mj-ev-proveedor"/></div>
@@ -632,18 +632,7 @@ textarea{resize:none;font-family:inherit;}
       </div>
     </div>
     <div id="mj-panel-historial" class="mjpanel-item" style="padding:0.75rem;">
-      <div style="background:#fff;border-radius:10px;padding:12px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-          <div><div class="form-label">Máquina</div><select class="form-select" id="mj-filtro-equipo" onchange="mjFiltrarHistorial()"><option value="">Todas</option></select></div>
-          <div><div class="form-label">Tipo</div><select class="form-select" id="mj-filtro-tipo" onchange="mjFiltrarHistorial()"><option value="">Todos</option><option value="Preventivo">Preventivo</option><option value="Correctivo">Correctivo</option><option value="SOAT">SOAT</option><option value="Otro">Otro</option></select></div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div><div class="form-label">Desde</div><input class="form-input" type="date" id="mj-filtro-desde" onchange="mjFiltrarHistorial()"/></div>
-          <div><div class="form-label">Hasta</div><input class="form-input" type="date" id="mj-filtro-hasta" onchange="mjFiltrarHistorial()"/></div>
-        </div>
-        <div id="mj-hist-resumen" style="margin-top:8px;font-size:12px;color:#888;"></div>
-      </div>
-      <div id="mj-historial-list"><div class="loading-overlay"><div class="loading-spinner"></div><div class="loading-text">Cargando historial...</div></div></div>
+      <div id="mj-historial-list"><div class="loading-overlay"><div class="loading-spinner"></div><div class="loading-text">Cargando...</div></div></div>
     </div>
   </div>
 </div>
@@ -693,7 +682,7 @@ textarea{resize:none;font-family:inherit;}
           <div class="form-field"><label class="form-label">Tipo *</label><select class="form-select" id="mec-ev-tipo"><option value="Preventivo">Preventivo</option><option value="Correctivo">Correctivo</option><option value="SOAT">SOAT</option><option value="Otro">Otro</option></select></div>
           <div class="form-field"><label class="form-label">Fecha *</label><input class="form-input" type="date" id="mec-ev-fecha"/></div>
         </div>
-        <div class="form-field"><label class="form-label">Horómetro (h) *</label><input class="form-input" type="number" id="mec-ev-horometro" placeholder="Ej: 5280" required/></div>
+        <div class="form-field"><label class="form-label">Horómetro (h)</label><input class="form-input" type="number" id="mec-ev-horometro" placeholder="Ej: 5280"/></div>
         <div class="form-field"><label class="form-label">Descripción — todo lo que se hizo *</label><textarea class="form-textarea" id="mec-ev-descripcion" rows="4" placeholder="Cambio de aceite motor, filtro de aceite, filtro de aire, revisión de frenos..."></textarea></div>
         <div class="form-grid">
           <div class="form-field"><label class="form-label">Proveedor</label><input class="form-input" id="mec-ev-proveedor"/></div>
@@ -845,23 +834,24 @@ var MAQUINAS = [
 
 var ESTATICO = [
   {sec:'Estructura y tren de rodaje',items:[
-    {l:'Llantas',s:'En buen estado, sin cortes ni desgaste excesivo'},
-    {l:'Rines y pernos (ambos lados)',s:'Bien ajustados, sin daño ni aflojamiento'},
-    {l:'Horquillas y portahorquillas',s:'En buen estado, sin deformaciones ni desnivel'},
-    {l:'Mástil, cadenas y rodamientos',s:'En buen estado, sin desgaste ni deterioro'},
-    {l:'Mangueras hidráulicas',s:'En buen estado, sin fisuras ni fugas visibles'},
-    {l:'Guarda superior y carrocería',s:'En buen estado, sin golpes ni abolladuras'},
+    {l:'Llantas',s:'Sin cortes ni desgaste excesivo'},
+    {l:'Rines y pernos (ambos lados)',s:'Sin daño ni aflojamiento'},
+    {l:'Horquillas y portahorquillas',s:'Sin deformaciones ni desnivel'},
+    {l:'Mástil, cadenas y rodamientos',s:'Sin desgaste ni deterioro'},
+    {l:'Mangueras hidráulicas',s:'Sin fisuras ni fugas'},
+    {l:'Guarda superior y carrocería',s:'Sin golpes ni aboyadura'},
     {l:'Espejos retrovisores',s:'Completos y bien ajustados'}
   ]},
   {sec:'Niveles y fluidos',items:[
-    {l:'Aceite de motor',s:'Nivel dentro del rango'},
+    {l:'Aceite de motor',s:'Nivel dentro del rango (usar guantes)'},
     {l:'Aceite de transmisión',s:'Nivel correcto'},
     {l:'Aceite hidráulico',s:'Nivel correcto'},
     {l:'Líquido de frenos',s:'Dentro del rango'},
     {l:'Agua radiador / refrigerante',s:'Nivel correcto, sin fugas'},
+    {l:'Nivel ácido batería',s:'Electrolito en nivel de cada celda'}
   ]},
   {sec:'Eléctrico y motor',items:[
-    {l:'Cableado',s:'En buen estado, aislado y sin fisuras'},
+    {l:'Cableado',s:'Aislado y sin fisuras'},
     {l:'Batería y alternador',s:'Sin bornes sueltos ni sulfatados'},
     {l:'Radiador, aspas de ventilador y correas',s:'Buen estado'},
     {l:'Switch de llaves',s:'Funciona correctamente'}
@@ -869,7 +859,7 @@ var ESTATICO = [
   {sec:'Seguridad',items:[
     {l:'Cinturón de seguridad y silla',s:'Ajusta y asegura correctamente'},
     {l:'Extintor',s:'Con sello y fecha de recarga vigente'},
-    {l:'Cilindro GLP y líneas de combustible',s:'Cargado y sin fugas visibles'}
+    {l:'Cilindro GLP y líneas de combustible',s:'Cargado, sin fugas'}
   ]}
 ];
 
@@ -878,7 +868,7 @@ var DINAMICO = [
     {l:'Motor',s:'Sin ruidos extraños'},
     {l:'Luces (delantera, trasera, estroboscópica)',s:'En funcionamiento'},
     {l:'Pito y alarma de reversa',s:'Audibles'},
-    {l:'Panel de instrumentos e indicadores',s:'Sin alarmas ni luces de advertencia activas'}
+    {l:'Panel de instrumentos e indicadores',s:'Sin alarmas activas'}
   ]},
   {sec:'Frenos y dirección',items:[
     {l:'Freno de servicio',s:'Para la máquina y enciende el stop'},
@@ -926,7 +916,7 @@ var MOTO_ITEMS = [
     {l:'Guantes',s:'Puestos para conducir'}
   ]},
   {sec:'Inspección física',items:[
-    {l:'Llantas',s:'En buen estado, sin cortes ni desgaste excesivo'},
+    {l:'Llantas',s:'Sin cortes ni desgaste excesivo'},
     {l:'Freno delantero',s:'Funciona correctamente'},
     {l:'Freno trasero',s:'Funciona correctamente'},
     {l:'Luces delanteras',s:'Encendidas y funcionando'},
@@ -1069,7 +1059,7 @@ function buildChecklist(secciones,prefix,containerId){
       var row=document.createElement('div');row.className='item-row';
       var lbl=document.createElement('div');lbl.className='item-lbl';lbl.innerHTML=item.l+'<div class="item-std">'+item.s+'</div>';
       var tog=document.createElement('div');tog.className='si-no';
-      var bS=document.createElement('button');bS.className='sn';bS.id=key+'_s';bS.textContent='OK';
+      var bS=document.createElement('button');bS.className='sn';bS.id=key+'_s';bS.textContent='SI';
       var bN=document.createElement('button');bN.className='sn';bN.id=key+'_n';bN.textContent='NO';
       (function(k,p){bS.addEventListener('click',function(){marcar(p,k,'S');});bN.addEventListener('click',function(){marcar(p,k,'N');});})(key,prefix);
       tog.appendChild(bS);tog.appendChild(bN);row.appendChild(lbl);row.appendChild(tog);c.appendChild(row);idx++;
@@ -1168,7 +1158,7 @@ function reiniciar(){
   equipoActual=null;
   document.getElementById('horometro').value='';document.getElementById('observaciones').value='';
   var na=document.getElementById('notas-alert');if(na)na.style.display='none';
-  var b4=document.getElementById('btn4');if(b4){b4.innerHTML='Enviar chequeo';b4.disabled=false;}
+  var b4=document.getElementById('btn4');if(b4){b4.innerHTML='Guardar en Sheets';b4.disabled=false;}
   var b1=document.getElementById('btn1');if(b1)b1.disabled=true;
   document.querySelectorAll('.maq-btn').forEach(function(b){b.classList.remove('selected');});
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
@@ -1206,7 +1196,7 @@ document.getElementById('btn-nueva').addEventListener('click',function(){
   respEst={};respDin={};
   document.getElementById('horometro').value='';document.getElementById('observaciones').value='';
   document.getElementById('notas-alert').style.display='none';
-  document.getElementById('btn4').innerHTML='Enviar chequeo';document.getElementById('btn4').disabled=false;
+  document.getElementById('btn4').innerHTML='Guardar en Sheets';document.getElementById('btn4').disabled=false;
   document.querySelectorAll('.maq-btn').forEach(function(b){b.classList.remove('selected');});
   maqSel=null;esGato=false;checkStep1();showPage('page-1');setProgress(10);
 });
@@ -1228,7 +1218,7 @@ async function enviarInspeccion(){
   btn.innerHTML='<span class="spinner"></span>Guardando...';btn.disabled=true;
   var now=new Date();var noItems=getNoItems();
   var payload={action:'saveInspeccion',fecha:now.toLocaleDateString('es-CO'),hora:now.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}),
-    nombre:usuarioActual.nombre,maquina:maqSel.id,tipo_equipo:esGato?'Gato electrico':'Montacargas',
+    nombre:usuarioActual.nombre,rol:usuarioActual.rol,maquina:maqSel.id,tipo_equipo:esGato?'Gato electrico':'Montacargas',
     horometro:esGato?'':document.getElementById('horometro').value,
     estatico:Object.values(respEst),dinamico:Object.values(respDin),
     items_no:noItems.join(' | '),total_no:noItems.length,observaciones:document.getElementById('observaciones').value};
@@ -1238,7 +1228,7 @@ async function enviarInspeccion(){
     if(noItems.length>0){var a=document.getElementById('notas-alert');a.style.display='block';a.innerHTML='<strong>Notificar al supervisor:</strong><br>'+noItems.join('<br>');}
     var bd=document.getElementById('btn-volver-dashboard');
     if(bd&&usuarioActual&&usuarioActual.rol==='jefe_logistica') bd.style.display='block';
-  }catch(err){hideLoading();btn.innerHTML='Enviar chequeo';btn.disabled=false;alert('Error al guardar. Verifica la conexión.');}
+  }catch(err){hideLoading();btn.innerHTML='Guardar en Sheets';btn.disabled=false;alert('Error al guardar. Verifica la conexión.');}
 }
 
 async function enviarMoto(){
@@ -1255,7 +1245,7 @@ async function enviarMoto(){
     await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     showPage('moto-3');setProgress(100);
     if(noItems.length>0){var a=document.getElementById('moto-notas-alert');a.style.display='block';a.innerHTML='<strong>Novedades:</strong><br>'+noItems.join('<br>');}
-  }catch(err){btn.innerHTML='Enviar chequeo';btn.disabled=false;alert('Error al guardar.');}
+  }catch(err){btn.innerHTML='Guardar en Sheets';btn.disabled=false;alert('Error al guardar.');}
 }
 
 // ═══════════════════════════════════════════════════════
@@ -1305,33 +1295,14 @@ function renderFlota(){
     var sem=e.semaforo||'verde';
     var empC=String(e.empresa).toUpperCase().includes('CONT')?'ebc':'ebt';
     var horas=parseFloat(e.horas_restantes)||0;
-    var horasText, horasClass;
-    if(esGatoEq){
-      // Gato eléctrico: manejo por fecha (cada 90 días)
-      if(e.fecha_ultimo_mant_gato){
-        var diasGato = parseInt(e.dias_prox_mant_gato)||0;
-        horasText = diasGato < 0 ? 'Vencido' : diasGato+' días';
-        horasClass = diasGato < 0 ? 'danger' : diasGato <= 15 ? 'warn' : 'ok';
-      } else {
-        horasText = 'Sin fecha';
-        horasClass = 'warn';
-      }
-    } else {
-      horasText = horas<0 ? 'Vencido' : '+'+Math.round(horas)+' h';
-      horasClass = horas<0 ? 'danger' : horas<=30 ? 'warn' : 'ok';
-    }
-    var diasSoat = parseInt(e.dias_soat)||0;
-    var soatText = e.soat_alerta==='vencido' ? 'Vencido' :
-                   e.soat_alerta==='proximo' ? diasSoat+' días' :
-                   e.vencimiento_soat ? diasSoat+' días' : 'Sin SOAT';
-    var soatClass = e.soat_alerta==='vencido' ? 'danger' :
-                    e.soat_alerta==='proximo' ? 'warn' :
-                    e.vencimiento_soat ? 'ok' : '';
+    var horasText=horas<0?'Vencido':'+'+Math.round(horas)+' h';
+    var horasClass=horas<0?'danger':horas<=30?'warn':'ok';
+    var soatText=e.soat_alerta==='vencido'?'Vencido':e.soat_alerta==='proximo'?(e.dias_soat+' días'):'Vigente';
+    var soatClass=e.soat_alerta==='vencido'?'danger':e.soat_alerta==='proximo'?'warn':'ok';
     var estadoL=sem==='rojo'?'Requiere atención urgente':sem==='amarillo'?'Requiere atención':'Operativo';
     var estadoC=sem==='rojo'?'eb-rojo':sem==='amarillo'?'eb-alerta':'eb-op';
-    var esGatoEq = String(e.tipo||'').toLowerCase().includes('gato');
     var horo=parseFloat(e.horometro_actual)||0;
-    return '<div class="eq-card '+sem+'" onclick="abrirDetalle(\'' + e.id + '\')"><div class="eq-top"><div class="eq-id-big">'+e.id+'</div><span class="eq-badge-emp '+empC+'">'+e.empresa+'</span><div class="semaforo-dot sd-'+sem+'" style="margin-left:auto;"></div></div><div class="eq-desc-small">'+e.tipo+' · '+e.descripcion+'</div><div class="eq-stats-grid" style="grid-template-columns:repeat(4,1fr);"><div class="eq-stat"><div class="eq-stat-lbl">Horómetro</div><div class="eq-stat-val">'+(esGatoEq?'Por fecha':horo.toLocaleString()+' h')+'</div></div><div class="eq-stat"><div class="eq-stat-lbl">Próx. mant.</div><div class="eq-stat-val '+horasClass+'">'+horasText+'</div></div><div class="eq-stat"><div class="eq-stat-lbl">SOAT</div><div class="eq-stat-val '+soatClass+'">'+soatText+'</div></div>'+renderExtintorCard(e)+'</div><div class="eq-footer-row"><span class="eq-estado-badge '+estadoC+'">'+estadoL+'</span><span style="color:#D01148;font-size:16px;">›</span></div></div>';
+    return '<div class="eq-card '+sem+'" onclick="abrirDetalle(\'' + e.id + '\')"><div class="eq-top"><div class="eq-id-big">'+e.id+'</div><span class="eq-badge-emp '+empC+'">'+e.empresa+'</span><div class="semaforo-dot sd-'+sem+'" style="margin-left:auto;"></div></div><div class="eq-desc-small">'+e.tipo+' · '+e.descripcion+'</div><div class="eq-stats-grid"><div class="eq-stat"><div class="eq-stat-lbl">Horómetro</div><div class="eq-stat-val">'+horo.toLocaleString()+' h</div></div><div class="eq-stat"><div class="eq-stat-lbl">Próx. mant.</div><div class="eq-stat-val '+horasClass+'">'+horasText+'</div></div><div class="eq-stat"><div class="eq-stat-lbl">SOAT</div><div class="eq-stat-val '+soatClass+'">'+soatText+'</div></div></div><div class="eq-footer-row"><span class="eq-estado-badge '+estadoC+'">'+estadoL+'</span><span style="color:#D01148;font-size:16px;">›</span></div></div>';
   }).join('');
 }
 
@@ -1366,34 +1337,15 @@ async function abrirDetalle(equipoId){
   var pct=Math.min(100,Math.max(0,((horo-ultMant)/intervalo)*100));
   var fillClass=pct>=100?'hf-danger':pct>=80?'hf-warn':'hf-ok';
   var soat=equipoActual.vencimiento_soat?new Date(equipoActual.vencimiento_soat).toLocaleDateString('es-CO'):'—';
-  var diasSoatDet = parseInt(equipoActual.dias_soat)||0;
-  var soatClass = equipoActual.soat_alerta==='vencido'?'danger':equipoActual.soat_alerta==='proximo'?'warn':'ok';
-  var soatTexto = equipoActual.soat_alerta==='vencido'?soat+' (VENCIDO)':
-                  equipoActual.vencimiento_soat?(soat+' — '+diasSoatDet+' días'):soat;
   var costo=parseFloat(equipoActual.costo_acumulado)||0;
-  var esGatoDet = String(equipoActual.tipo||'').toLowerCase().includes('gato');
-  
-  var horoHtml;
-  if(esGatoDet){
-    var diasGatoDet = parseInt(equipoActual.dias_prox_mant_gato)||0;
-    var ultMantFecha = equipoActual.fecha_ultimo_mant_gato||'—';
-    var proxMantFecha = equipoActual.fecha_prox_mant_gato||'—';
-    var gatoClass = diasGatoDet<0?'danger':diasGatoDet<=15?'warn':'ok';
-    horoHtml = '<div class="det-field"><span class="det-field-lbl">Tipo de control</span><span class="det-field-val">Por fecha (cada 90 días)</span></div>'
-      +'<div class="det-field"><span class="det-field-lbl">Último mant.</span><span class="det-field-val">'+ultMantFecha+'</span></div>'
-      +'<div class="det-field"><span class="det-field-lbl">Próximo mant.</span><span class="det-field-val '+gatoClass+'">'+proxMantFecha+(diasGatoDet<0?' (VENCIDO)':' — '+diasGatoDet+' días restantes')+'</span></div>';
-  } else {
-    horoHtml = '<div class="det-field"><span class="det-field-lbl">Horómetro actual</span><span class="det-field-val">'+horo.toLocaleString()+' h</span></div>'
-      +'<div class="det-field"><span class="det-field-lbl">Último mant.</span><span class="det-field-val">'+ultMant.toLocaleString()+' h</span></div>'
-      +'<div class="det-field"><span class="det-field-lbl">Intervalo</span><span class="det-field-val">'+intervalo+' h</span></div>'
-      +'<div class="det-field"><span class="det-field-lbl">Próximo mant.</span><span class="det-field-val '+(horasRest<0?'danger':horasRest<=30?'warn':'ok')+'">'+proxMant.toLocaleString()+' h ('+(horasRest<0?'vencido':'+'+Math.round(horasRest)+' h restantes')+')</span></div>'
-      +'<div class="horo-progress"><div class="horo-fill '+fillClass+'" style="width:'+pct+'%"></div></div>'
-      +'<div class="horo-labels"><span>'+ultMant.toLocaleString()+' h</span><span>'+proxMant.toLocaleString()+' h</span></div>';
-  }
-  
-  document.getElementById('det-horometro').innerHTML = horoHtml
-    +'<div class="det-field"><span class="det-field-lbl">SOAT vence</span><span class="det-field-val '+soatClass+'">'+soatTexto+'</span></div>'
-    +renderExtintorDet(equipoActual)
+  document.getElementById('det-horometro').innerHTML=
+    '<div class="det-field"><span class="det-field-lbl">Horómetro actual</span><span class="det-field-val">'+horo.toLocaleString()+' h</span></div>'
+    +'<div class="det-field"><span class="det-field-lbl">Último mant.</span><span class="det-field-val">'+ultMant.toLocaleString()+' h</span></div>'
+    +'<div class="det-field"><span class="det-field-lbl">Intervalo</span><span class="det-field-val">'+intervalo+' h</span></div>'
+    +'<div class="det-field"><span class="det-field-lbl">Próximo mant.</span><span class="det-field-val '+(horasRest<0?'danger':horasRest<=30?'warn':'ok')+'">'+proxMant.toLocaleString()+' h ('+(horasRest<0?'vencido':'+'+Math.round(horasRest)+' h restantes')+')</span></div>'
+    +'<div class="horo-progress"><div class="horo-fill '+fillClass+'" style="width:'+pct+'%"></div></div>'
+    +'<div class="horo-labels"><span>'+ultMant.toLocaleString()+' h</span><span>'+proxMant.toLocaleString()+' h</span></div>'
+    +'<div class="det-field"><span class="det-field-lbl">SOAT vence</span><span class="det-field-val '+(equipoActual.soat_alerta==='vencido'?'danger':equipoActual.soat_alerta==='proximo'?'warn':'')+'">'+soat+'</span></div>'
     +'<div class="det-field"><span class="det-field-lbl">Costo acumulado</span><span class="det-field-val">$'+costo.toLocaleString()+'</span></div>';
 
   await cargarEventos(equipoId);
@@ -1416,33 +1368,6 @@ async function cargarEventos(equipoId){
     } else div.innerHTML='<div class="mec-no-data">Sin eventos registrados.</div>';
   }catch(e){div.innerHTML='<div class="mec-no-data">Error al cargar eventos.</div>';}
   finally{hideLoading();}
-}
-
-function renderExtintorCard(eq){
-  var vencExt = eq&&(eq.vencimiento_extintor||eq.extintor_vencimiento)||'';
-  if(!vencExt) return '<div class="eq-stat"><div class="eq-stat-lbl">Extintor</div><div class="eq-stat-val" style="color:#AAA;">Sin fecha</div></div>';
-  try{
-    var d=new Date(vencExt), hoy=new Date();
-    var dias=Math.floor((d-hoy)/86400000);
-    var cls=dias<0?'danger':dias<=30?'warn':'ok';
-    var texto=dias<0?'Vencido':dias+' días';
-    return '<div class="eq-stat"><div class="eq-stat-lbl">Extintor</div><div class="eq-stat-val '+cls+'">'+texto+'</div></div>';
-  }catch(e){return '<div class="eq-stat"><div class="eq-stat-lbl">Extintor</div><div class="eq-stat-val">'+vencExt+'</div></div>';}
-}
-
-function renderExtintorDet(eq){
-  if(!eq) return '';
-  var vencExt = eq.vencimiento_extintor||eq.extintor_vencimiento||'';
-  if(!vencExt) return '<div class="det-field"><span class="det-field-lbl">Extintor vence</span><span class="det-field-val" style="color:#AAA;">Sin fecha registrada</span></div>';
-  try{
-    var d = new Date(vencExt);
-    var hoy = new Date();
-    var dias = Math.floor((d-hoy)/86400000);
-    var fechaStr = d.toLocaleDateString('es-CO');
-    var cls = dias<0?'danger':dias<=30?'warn':'ok';
-    var texto = fechaStr+' — '+(dias<0?'VENCIDO':dias+' días restantes');
-    return '<div class="det-field"><span class="det-field-lbl">Extintor vence</span><span class="det-field-val '+cls+'">'+texto+'</span></div>';
-  }catch(e){return '<div class="det-field"><span class="det-field-lbl">Extintor vence</span><span class="det-field-val">'+vencExt+'</span></div>';}
 }
 
 function cerrarDetalle(){
@@ -2023,68 +1948,6 @@ function switchMecJefeTab(panel, btn){
   if(panel==='historial') mjCargarHistorial();
 }
 
-var mjEventosTodos = [];
-
-function parseFechaEv(fechaStr){
-  if(!fechaStr) return null;
-  try{
-    var s=String(fechaStr);
-    if(s.includes('T')) return new Date(s);
-    var p=s.split('/');
-    if(p.length===3) return new Date(parseInt(p[2]),parseInt(p[1])-1,parseInt(p[0]));
-    return new Date(s);
-  }catch(e){return null;}
-}
-
-function mjFiltrarHistorial(){
-  var div=document.getElementById('mj-historial-list');
-  var filtroEq=document.getElementById('mj-filtro-equipo')?document.getElementById('mj-filtro-equipo').value:'';
-  var filtroTipo=document.getElementById('mj-filtro-tipo')?document.getElementById('mj-filtro-tipo').value:'';
-  var filtroDesde=document.getElementById('mj-filtro-desde')?document.getElementById('mj-filtro-desde').value:'';
-  var filtroHasta=document.getElementById('mj-filtro-hasta')?document.getElementById('mj-filtro-hasta').value:'';
-  var filtrados=mjEventosTodos.filter(function(ev){
-    var eqId=ev.equipo_id||ev._eq||'';
-    var tipo=ev.tipo_||ev.tipo||'';
-    var fechaEv=parseFechaEv(ev.fecha_||ev.fecha||'');
-    if(filtroEq&&eqId!==filtroEq) return false;
-    if(filtroTipo&&tipo!==filtroTipo) return false;
-    if(filtroDesde&&fechaEv&&fechaEv<new Date(filtroDesde)) return false;
-    if(filtroHasta&&fechaEv&&fechaEv>new Date(filtroHasta+'T23:59:59')) return false;
-    return true;
-  });
-  var totalCosto=filtrados.reduce(function(s,ev){return s+parseFloat(ev.costo_||ev.costo||0);},0);
-  var res=document.getElementById('mj-hist-resumen');
-  if(res) res.innerHTML=filtrados.length+' registro(s) · Costo total: <strong>$'+totalCosto.toLocaleString()+'</strong>';
-  if(!filtrados.length){div.innerHTML='<div class="mec-no-data">Sin registros para los filtros seleccionados.</div>';return;}
-  var tc={Preventivo:'mhb-prev',Correctivo:'mhb-corr',SOAT:'mhb-soat',Otro:'mhb-otro'};
-  div.innerHTML=filtrados.map(function(ev){
-    var tipo=ev.tipo_||ev.tipo||'Otro';
-    var costo=parseFloat(ev.costo_||ev.costo||0);
-    var horo=ev.horometro_h||ev.horometro||'';
-    var proveedor=ev.proveedor_taller||ev.proveedor||'';
-    var desc=ev.descripcion_||ev.descripcion||'—';
-    var obs=ev.observaciones_||ev.observaciones||'';
-    var fotos=ev.fotos_drive||ev.fotos||'';
-    var eqId=ev.equipo_id||ev._eq||'';
-    var fecha=formatearFecha(ev.timestamp||ev.fecha_||ev.fecha||'');
-    var reg=ev.registrado_por||'';
-    return '<div class="mec-hist-item">'
-      +'<div class="mec-hist-top"><span class="mec-hist-badge '+(tc[tipo]||'mhb-otro')+'">'+tipo+'</span>'
-      +'<span style="font-size:13px;font-weight:600;color:#1A1A1A;margin-left:4px;">'+eqId+'</span>'
-      +(fotos.length>5?'<span style="font-size:14px;margin-left:auto;cursor:pointer;" onclick="window.open(this.dataset.url,\'_blank\')" data-url="'+fotos.split('|')[0].trim()+'">📸</span>':'<span style="margin-left:auto;"></span>')
-      +'</div>'
-      +'<div style="font-size:13px;color:#1A1A1A;margin:4px 0;font-weight:500;">'+desc+'</div>'
-      +(obs?'<div style="font-size:12px;color:#888;font-style:italic;margin-bottom:4px;">'+obs+'</div>':'')
-      +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:6px 0;">'
-      +'<div style="background:#F8F7F4;border-radius:5px;padding:5px 7px;"><div style="font-size:9px;color:#AAA;">PROVEEDOR</div><div style="font-size:11px;font-weight:500;">'+(proveedor||'—')+'</div></div>'
-      +'<div style="background:#F8F7F4;border-radius:5px;padding:5px 7px;"><div style="font-size:9px;color:#AAA;">HORÓMETRO</div><div style="font-size:11px;font-weight:500;">'+(horo?horo+' h':'—')+'</div></div>'
-      +'<div style="background:'+(costo>0?'#EAF3DE':'#F8F7F4')+';border-radius:5px;padding:5px 7px;"><div style="font-size:9px;color:#AAA;">COSTO</div><div style="font-size:11px;font-weight:600;color:'+(costo>0?'#27500A':'#AAA')+'">'+(costo>0?'$'+costo.toLocaleString():'—')+'</div></div>'
-      +'</div>'
-      +'<div style="font-size:11px;color:#AAA;">'+fecha+(reg?' · '+reg:'')+'</div>'
-      +'</div>';
-  }).join('');
-}
-
 async function mjCargarHistorial(){
   var div = document.getElementById('mj-historial-list');
   div.innerHTML = '<div class="loading-overlay"><div class="loading-spinner"></div><div class="loading-text">Cargando historial...</div></div>';
@@ -2098,9 +1961,24 @@ async function mjCargarHistorial(){
         .catch(function(){});
     });
     await Promise.all(promesas);
-    mjFiltrarHistorial();
+    if(!todos.length){div.innerHTML='<div class="mec-no-data">Sin registros aún.</div>';return;}
+    var tc = {Preventivo:'mhb-prev',Correctivo:'mhb-corr',SOAT:'mhb-soat',Otro:'mhb-otro'};
+    div.innerHTML = todos.slice(0,50).map(function(ev){
+      var tipo = ev.tipo_||ev.tipo||'Otro';
+      var costo = parseFloat(ev.costo_||ev.costo||0);
+      var tieneFoto = (ev.fotos_drive||ev.fotos||'').length>5;
+      var reg = ev.registrado_por||'';
+      return '<div class="mec-hist-item">'
+        +'<div class="mec-hist-top"><span class="mec-hist-badge '+(tc[tipo]||'mhb-otro')+'">'+tipo.substring(0,4)+'</span>'
+        +'<span style="font-size:13px;font-weight:600;color:#1A1A1A;">'+ev._eq+'</span>'
+        +(tieneFoto?'<span style="font-size:16px;margin-left:auto;">📸</span>':'')+'</div>'
+        +'<div style="font-size:12px;color:#555;margin-bottom:3px;">'+(ev.descripcion_||ev.descripcion||'—')+'</div>'
+        +'<div style="display:flex;justify-content:space-between;align-items:center;">'
+        +'<span style="font-size:11px;color:#AAA;">'+formatearFecha(ev.timestamp_||ev.timestamp||ev.fecha_||ev.fecha||'')+' · '+(ev.horometro_h||ev.horometro||'')+' h'+(reg?' · '+reg:'')+'</span>'
+        +(costo>0?'<span style="font-size:13px;font-weight:600;">$'+costo.toLocaleString()+'</span>':'')
+        +'</div></div>';
+    }).join('');
   }catch(e){div.innerHTML='<div class="mec-no-data">Error cargando historial.</div>';}
-  finally{hideLoading();}
 }
 
 function mjPreviewFotos(input){
@@ -2207,7 +2085,7 @@ async function init(){
       // Precargar flota en segundo plano
       fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'getFlota'})})
         .then(function(r){return r.json();})
-        .then(function(data){if(data.status==='ok'&&data.flota.length>0){flotaData=data.flota;MAQUINAS=flotaData.filter(function(e){return String(e.estado||'').toLowerCase()!=='dado de baja';}).map(function(e){return{id:e.id,emp:String(e.empresa||'').toUpperCase(),tipo:e.tipo||'',nota:e.descripcion||'',esGato:String(e.tipo||'').toLowerCase().includes('gato')};});if(document.getElementById('page-1')&&document.getElementById('page-1').classList.contains('active'))buildMaqGrid();}})
+        .then(function(data){if(data.status==='ok'&&data.flota.length>0){flotaData=data.flota;MAQUINAS=flotaData.filter(function(e){return String(e.estado||'').toLowerCase()!=='dado de baja';}).map(function(e){return{id:e.id,emp:String(e.empresa||'').toUpperCase(),tipo:e.tipo||'',nota:e.descripcion||'',esGato:String(e.tipo||'').toLowerCase().includes('gato')};});buildMaqGrid();}})
         .catch(function(){});
       return;
     }
