@@ -829,6 +829,7 @@ var MAQUINAS = [
   {id:'TEC-1',emp:'TECNIPAPEL',tipo:'Montacargas Uñas',nota:'Grande',esGato:false},
   {id:'TEC-2',emp:'TECNIPAPEL',tipo:'Montacargas Uñas',nota:'Pequeña Vieja',esGato:false},
   {id:'TEC-3',emp:'TECNIPAPEL',tipo:'Montacargas Clamp',nota:'Electrónica',esGato:false},
+  {id:'TEC-4',emp:'TECNIPAPEL',tipo:'Montacargas Uñas',nota:'',esGato:false},
   {id:'GE-01',emp:'CONTUBOS',tipo:'Gato eléctrico',nota:'',esGato:true}
 ];
 
@@ -2110,7 +2111,12 @@ async function init(){
           esGato: String(e.tipo||'').toLowerCase().includes('gato')
         };
       });
-      if(maqsDinamicas.length > 0) MAQUINAS = maqsDinamicas;
+      if(maqsDinamicas.length > 0) {
+        MAQUINAS = maqsDinamicas;
+        // Redibujar grilla si el operario ya está en la pantalla de selección
+        var pg1 = document.getElementById('page-1');
+        if(pg1 && pg1.classList.contains('active')) buildMaqGrid();
+      }
     }
   } catch(e){ console.log('Flota no precargada, usando lista local'); }
 }
