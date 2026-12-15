@@ -947,6 +947,8 @@ var maqSel = null, esGato = false;
 var respEst = {}, respDin = {}, respMoto = {};
 var totalEst = 0, totalDin = 0, totalMoto = 0;
 var flotaData = [], flotaFiltro = 'todos', equipoActual = null;
+// Equipos vendidos / dados de baja no se muestran en ninguna lista
+function soloActivos(lista){return (lista||[]).filter(function(e){return String(e.estado||'').trim().toLowerCase()!=='dado de baja';});}
 var mecFlotaData = [];
 
 ESTATICO.forEach(function(s){totalEst+=s.items.length;});
@@ -1264,7 +1266,7 @@ async function cargarFlota(){
   try{
     var resp=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'getFlota'})});
     var data=await resp.json();
-    if(data.status==='ok'){flotaData=data.flota;renderFlota();updateFlotaSub();}
+    if(data.status==='ok'){flotaData=soloActivos(data.flota);renderFlota();updateFlotaSub();}
     else throw new Error(data.message);
   }catch(e){document.getElementById('equipo-list').innerHTML='<div class="mec-no-data">Error cargando flota.</div>';}
   finally{hideLoading();}
@@ -1642,7 +1644,7 @@ function appActualizar(){
     .then(function(r){return r.json();})
     .then(function(data){
       if(data.status==='ok'){
-        flotaData = data.flota;
+        flotaData = soloActivos(data.flota);
         // Solo reconstruir grid de máquinas si estamos en page-1
         var p1 = document.getElementById('page-1');
         if(p1 && p1.classList.contains('active')){
@@ -2085,7 +2087,7 @@ async function init(){
       // Precargar flota en segundo plano
       fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'getFlota'})})
         .then(function(r){return r.json();})
-        .then(function(data){if(data.status==='ok'&&data.flota.length>0){flotaData=data.flota;MAQUINAS=flotaData.filter(function(e){return String(e.estado||'').toLowerCase()!=='dado de baja';}).map(function(e){return{id:e.id,emp:String(e.empresa||'').toUpperCase(),tipo:e.tipo||'',nota:e.descripcion||'',esGato:String(e.tipo||'').toLowerCase().includes('gato')};});buildMaqGrid();}})
+        .then(function(data){if(data.status==='ok'&&data.flota.length>0){flotaData=soloActivos(data.flota);MAQUINAS=flotaData.filter(function(e){return String(e.estado||'').toLowerCase()!=='dado de baja';}).map(function(e){return{id:e.id,emp:String(e.empresa||'').toUpperCase(),tipo:e.tipo||'',nota:e.descripcion||'',esGato:String(e.tipo||'').toLowerCase().includes('gato')};});buildMaqGrid();}})
         .catch(function(){});
       return;
     }
@@ -2097,7 +2099,7 @@ async function init(){
     var resp = await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'getFlota'})});
     var data = await resp.json();
     if(data.status==='ok'){
-      flotaData = data.flota;
+      flotaData = soloActivos(data.flota);
       // Reconstruir MAQUINAS desde FLOTA (solo equipos operativos o sin baja)
       var maqsDinamicas = data.flota.filter(function(e){
         return String(e.estado||'').toLowerCase() !== 'dado de baja';
